@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sistema de Recomendación</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Sistema de Recomendación</h1>
+
+        <p>Ingresa tu nombre</p>
+        <input type="text" id="nombre" placeholder="Nombre">
+
+        <p>Selecciona una opción</p>
+
+        <select id="tipo">
+        <option value="pelicula">Género de película</option>
+        <option value="producto">Producto comprado</option>
+        </select>
+
+        <br>
+
+        <select id="opcion">
+
+            <option value="accion">Acción</option>
+            <option value="comedia">Comedia</option>
+            <option value="drama">Drama</option>
+            <option value="ciencia">Ciencia Ficción</option>
+            <option value="terror">Terror</option>
+
+            <option value="celular">Celular</option>
+            <option value="portatil">Portátil</option>
+            <option value="televisor">Televisor</option>
+            <option value="libro">Libro</option>
+            <option value="consola">Consola</option>
+
+        </select>
+
+        <br>
+
+        <button onclick="recomendar()">Obtener recomendación</button>
+
+        <p id="resultado"></p>
+
+    </div>
+
+<script src="index.js"></script>
+
+</body>
+</html>

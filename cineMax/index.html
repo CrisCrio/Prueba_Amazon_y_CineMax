@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CineMax - Recomendador</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>CineMax</h1>
+        <p>Califica del 1 al 5 cada género</p>
+
+        <label>Acción</label>
+        <input type="number" id="accion" min="1" max="5">
+
+        <label>Comedia</label>
+        <input type="number" id="comedia" min="1" max="5">
+
+        <label>Drama</label>
+        <input type="number" id="drama" min="1" max="5">
+
+        <label>Ciencia Ficción</label>
+        <input type="number" id="ciencia" min="1" max="5">
+
+        <label>Terror</label>
+        <input type="number" id="terror" min="1" max="5">
+
+        <br>
+
+        <button onclick="recomendar()">Recomendar películas</button>
+
+        <p id="resultado"></p>
+
+        <div id="peliculas"></div>
+
+    </div>
+
+<script src="index.js"></script>
+</body>
+</html>
