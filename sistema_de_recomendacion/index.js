@@ -1,4 +1,3 @@
-
 function recomendar(){
 
     let nombre = document.getElementById("nombre").value;
@@ -6,47 +5,55 @@ function recomendar(){
 
     let recomendacion = "";
 
+    let historial = JSON.parse(localStorage.getItem("historialSistema")) || [];
+    historial.push(opcion);
+    localStorage.setItem("historialSistema", JSON.stringify(historial));
+
     if(opcion === "accion"){
-        recomendacion = "Te recomendamos la película: Mad Max";
+        recomendacion = "Te recomendamos: Mad Max y John Wick";
     }
-
     else if(opcion === "comedia"){
-        recomendacion = "Te recomendamos la película: The Mask";
+        recomendacion = "Te recomendamos: The Mask";
     }
-
     else if(opcion === "drama"){
-        recomendacion = "Te recomendamos la película: Forrest Gump";
+        recomendacion = "Te recomendamos: Forrest Gump";
     }
-
     else if(opcion === "ciencia"){
-        recomendacion = "Te recomendamos la película: Interstellar";
+        recomendacion = "Te recomendamos: Interstellar";
     }
-
     else if(opcion === "terror"){
-        recomendacion = "Te recomendamos la película: El Conjuro";
+        recomendacion = "Te recomendamos: El Conjuro";
     }
-
     else if(opcion === "celular"){
-        recomendacion = "Te recomendamos comprar también: Audífonos";
+        recomendacion = "Te recomendamos comprar también: Audífonos inalámbricos";
     }
-
     else if(opcion === "portatil"){
-        recomendacion = "Te recomendamos comprar también: Mouse";
+        recomendacion = "Te recomendamos comprar también: Mouse ergonómico";
     }
-
     else if(opcion === "televisor"){
         recomendacion = "Te recomendamos comprar también: Barra de sonido";
     }
 
-    else if(opcion === "libro"){
-        recomendacion = "Te recomendamos comprar también: Lámpara de lectura";
+    // Regla nueva 1: categoría gamer
+    else if(opcion === "videojuegos"){
+        recomendacion = "Te recomendamos accesorios gamer";
     }
 
-    else if(opcion === "consola"){
-        recomendacion = "Te recomendamos comprar también: Control adicional";
+    // Regla nueva 2: producto relacionado
+    else if(opcion === "libro-ciencia"){
+        recomendacion = "Te recomendamos películas de ciencia ficción";
+    }
+
+    // Historial de compras o gustos
+    else if(historial.includes("celular")){
+        recomendacion = "Como antes elegiste celular, sugerimos cargador portátil";
+    }
+
+    // Producto popular
+    else{
+        recomendacion = "Recomendación popular: Smartwatch";
     }
 
     document.getElementById("resultado").innerHTML =
     "Hola <b>" + nombre + "</b>, " + recomendacion;
-
 }
